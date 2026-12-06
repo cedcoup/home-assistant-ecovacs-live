@@ -191,12 +191,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         registered.append(
             {
                 "did": did,
-                "class": str(device.get("class", "")),
-                "resource": str(device.get("resource", "")),
-                "name": str(device.get("name", "")),
-                "device_name": str(device.get("deviceName", "")),
-                "nick": str(device.get("nick", "")),
-                "model": str(device.get("model", "")),
+                "class": str(device.get("class") or ""),
+                "resource": str(device.get("resource") or ""),
+                "name": str(device.get("name") or ""),
+                "device_name": str(device.get("deviceName") or ""),
+                "nick": str(device.get("nick") or ""),
+                "model": str(device.get("model") or ""),
                 "service": dict(service) if isinstance(service, dict) else {},
             }
         )

@@ -1,3 +1,8 @@
+> **Fork note (cedcoup):** tested working on a **GOAT A1600 LiDAR Pro** (class `e4gqia`, UI logic `goatl_ww_h_goat2plus`, firmware 1.15.16) with Home Assistant 2026.11.
+> - aiortc 1.17.2 (PyAV 19 compatible, HA 2026.10+).
+> - Reuses the core `ecovacs` integration's verified device id and account token when available (avoids login code 1013 / verification code 0003).
+> - GOAT PIN: the official GOAT H5 plugin sends `sha256("goat_"+PIN)` when the robot's PIN state reports `encrypt: 1`, otherwise `md5("goat_"+PIN)`. After 5 wrong PINs ECOVACS locks Live View (also in the app) — do not retry blindly.
+
 # ECOVACS Live View for Home Assistant
 
 [![HACS validation](https://github.com/imcdo17-cyber/home-assistant-ecovacs-live/actions/workflows/validate.yml/badge.svg)](https://github.com/imcdo17-cyber/home-assistant-ecovacs-live/actions/workflows/validate.yml)

@@ -1,7 +1,7 @@
 {
   "domain": "ecovacs_live",
   "name": "ECOVACS Live View",
-  "version": "0.8.7-m8",
+  "version": "0.8.8-m8",
   "config_flow": true,
   "integration_type": "device",
   "requirements": [
