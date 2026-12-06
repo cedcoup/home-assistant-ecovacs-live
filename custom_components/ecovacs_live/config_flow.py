@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import logging
-import uuid
+import random
+import string
 from typing import Any
 
 import voluptuous as vol
@@ -70,7 +71,13 @@ class EcovacsLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             elif not live_view_pin:
                 errors["base"] = "invalid_pin"
             else:
-                client_id = md5(str(uuid.uuid4()))
+                # Same 8-char format as the core HA ecovacs integration: the
+                # ECOVACS device-verification endpoint rejects 32-char md5 ids
+                # with code 0003 "Parameter error".
+                client_id = "".join(
+                    random.choice(string.ascii_uppercase + string.digits)
+                    for _ in range(8)
+                )
                 self._pending_data = {
                     CONF_ACCOUNT: account,
                     CONF_PASSWORD: password,
