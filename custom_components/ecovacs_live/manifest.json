@@ -1,12 +1,12 @@
 {
   "domain": "ecovacs_live",
   "name": "ECOVACS Live View",
-  "version": "0.8.4",
+  "version": "0.8.5-m8",
   "config_flow": true,
   "integration_type": "device",
   "requirements": [
     "deebot-client>=18.5.1,<21",
-    "aiortc==1.15.0",
+    "aiortc==1.17.2",
     "websockets==15.0.1"
   ],
   "codeowners": [
