@@ -151,7 +151,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # into start_watch. Do not perform a second custom/classic login.
     live_view_session = aiohttp.ClientSession()
     try:
-        authenticator, credentials, rest_config, devices = (
+        authenticator, credentials, rest_config, devices, login_client_id = (
             await async_authenticate_and_discover(
                 hass,
                 dict(entry.data),
@@ -206,7 +206,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         aiohttp_session=live_view_session,
         rest_config=rest_config,
         credentials=credentials,
-        login_client_id=str(entry.data[CONF_CLIENT_ID]),
+        login_client_id=login_client_id,
         country=str(entry.data[CONF_COUNTRY]),
         pin=str(entry.data[CONF_LIVE_VIEW_PIN]),
         auto_stop_minutes=int(

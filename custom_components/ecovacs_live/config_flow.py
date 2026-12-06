@@ -21,7 +21,7 @@ from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .client import async_get_global_device_list
+from .client import async_get_global_device_list, core_ecovacs_login
 
 from .const import (
     CONF_ACCOUNT,
@@ -89,6 +89,11 @@ class EcovacsLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(f"{country}:{account.lower()}")
                 self._abort_if_unique_id_configured()
 
+                account_credentials = None
+                if core := core_ecovacs_login(self.hass, account):
+                    client_id, account_credentials = core
+                    self._pending_data[CONF_CLIENT_ID] = client_id
+
                 session = async_get_clientsession(self.hass)
                 rest_config = create_rest_config(
                     session,
@@ -100,6 +105,7 @@ class EcovacsLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     rest_config,
                     account,
                     md5(password),
+                    account_credentials=account_credentials,
                 )
                 try:
                     await self._authenticator.authenticate()
