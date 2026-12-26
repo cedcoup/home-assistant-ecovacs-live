@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ECOVACS Live View",
+        "description": "Verbinde dich mit deinem ECOVACS-Konto, um die Live-Ansicht des Roboters zu nutzen.",
+        "data": {
+          "account": "ECOVACS-Konto",
+          "password": "Passwort",
+          "country": "Ländercode",
+          "live_view_pin": "PIN für die Live-Ansicht"
+        }
+      },
+      "verify": {
+        "title": "ECOVACS-Konto bestätigen",
+        "description": "Gib den Bestätigungscode ein, der für {account} gesendet wurde.",
+        "data": {
+          "verification_code": "Bestätigungscode"
+        }
+      }
+    },
+    "error": {
+      "invalid_country": "Gib einen Ländercode aus zwei Buchstaben ein.",
+      "invalid_pin": "Gib die PIN für die ECOVACS-Live-Ansicht ein.",
+      "verification_request_failed": "Es konnte kein ECOVACS-Bestätigungscode angefordert werden.",
+      "invalid_auth": "ECOVACS-Konto oder Passwort ist ungültig.",
+      "auth_error": "Die Anmeldung bei ECOVACS ist fehlgeschlagen.",
+      "cannot_connect": "Verbindung zu ECOVACS fehlgeschlagen.",
+      "invalid_verification_code": "Der Bestätigungscode ist ungültig.",
+      "verification_failed": "Die Bestätigung bei ECOVACS ist fehlgeschlagen."
+    },
+    "abort": {
+      "already_configured": "Dieses ECOVACS-Konto ist bereits konfiguriert.",
+      "verification_session_lost": "Die Bestätigungssitzung ist verloren gegangen. Beginne die Einrichtung erneut.",
+      "auth_session_lost": "Die Anmeldesitzung ist verloren gegangen. Beginne die Einrichtung erneut.",
+      "device_query_failed": "Es wurden keine nutzbaren ECOVACS-Roboter gefunden."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen für ECOVACS Live View",
+        "data": {
+          "auto_stop_minutes": "Live-Ansicht automatisch beenden nach (Minuten, 0 deaktiviert)"
+        }
+      }
+    }
+  }
+}
